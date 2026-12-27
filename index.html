@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Login Aurora Boreal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<div class="mountains" aria-hidden="true">
+  <svg viewBox="0 0 1440 340" preserveAspectRatio="none">
+    <polygon points="0,340 0,210 180,110 320,205 470,80 640,215 800,120 960,225 1120,95 1280,200 1440,130 1440,340" fill="#0b2447" opacity=".85"/>
+    <polygon points="470,80 425,122 455,116 478,132 500,114 522,124" fill="#eaf6ff" opacity=".9"/>
+    <polygon points="1120,95 1078,134 1106,128 1128,144 1150,126 1170,136" fill="#eaf6ff" opacity=".85"/>
+    <polygon points="180,110 146,142 170,137 188,150 206,136 224,144" fill="#eaf6ff" opacity=".75"/>
+    <polygon points="0,340 0,275 220,185 420,290 620,175 840,295 1040,195 1240,300 1440,215 1440,340" fill="#061831"/>
+    <polygon points="620,175 578,214 606,207 628,224 650,206 672,216" fill="#f4fbff"/>
+    <polygon points="220,185 184,218 208,212 226,226 244,211 262,219" fill="#f4fbff" opacity=".95"/>
+    <polygon points="1040,195 1002,230 1028,224 1048,238 1066,223 1084,231" fill="#f4fbff" opacity=".95"/>
+    <g fill="#04101f">
+      <path d="M90 340 l14-52 14 52z M97 300 l7-26 7 26z"/>
+      <path d="M150 340 l11-42 11 42z M156 308 l5-20 6 20z"/>
+      <path d="M1260 340 l14-54 14 54z M1267 298 l7-26 7 26z"/>
+      <path d="M1330 340 l11-40 11 40z M1336 310 l5-18 5 18z"/>
+      <path d="M700 340 l12-44 12 44z M706 306 l6-22 6 22z"/>
+    </g>
+  </svg>
+</div>
+
+<div class="wrap">
+  <main class="stage">
+    <section class="hero">
+      <span class="eyebrow"><i></i> Login cinematográfico</span>
+      <h1>Entre sob a <span class="grad">aurora boreal</span></h1>
+      <p>Cada tecla que você digita manda um pulso de luz para o céu. Acerte a senha e a aurora inunda as montanhas de cor — erre, e uma tempestade vermelha toma conta da noite.</p>
+      <ul class="perks">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>
+          <span>O céu reage a você<small>Pulsos de luz a cada tecla, neve caindo e estrelas cadentes.</small></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span>Formulário completo<small>Mostrar/ocultar senha, força da senha, lembrar de mim e recuperação.</small></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <span>Pronto para reutilizar<small>Troque as cores da aurora e adapte aos seus sites.</small></span></li>
+      </ul>
+      <div class="palette" role="group" aria-label="Cor da aurora">
+        <span>Aurora</span>
+        <button type="button" class="chip" data-palette="verde" aria-pressed="true"><span class="dot" style="background:linear-gradient(135deg,#3ee6a8,#38bdf8)"></span>Verde</button>
+        <button type="button" class="chip" data-palette="violeta" aria-pressed="false"><span class="dot" style="background:linear-gradient(135deg,#a78bfa,#f472b6)"></span>Violeta</button>
+        <button type="button" class="chip" data-palette="azul" aria-pressed="false"><span class="dot" style="background:linear-gradient(135deg,#38bdf8,#818cf8)"></span>Azul polar</button>
+      </div>
+    </section>
+
+    <section class="card" id="card" aria-label="Formulário de login">
+      <div id="loginView">
+        <h2>Bem-vindo de volta</h2>
+        <p class="sub">Digite seus dados para entrar. Observe o céu enquanto digita.</p>
+
+        <div class="msg" id="msg" role="alert" aria-live="polite"></div>
+
+        <form id="form" novalidate>
+          <div class="field" id="fieldEmail">
+            <label for="email">E-mail</label>
+            <div class="control">
+              <span class="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
+                     placeholder="voce@exemplo.com" aria-describedby="emailHint">
+            </div>
+            <p class="hint" id="emailHint" hidden></p>
+          </div>
+
+          <div class="field" id="fieldPw">
+            <label for="password">Senha</label>
+            <div class="control">
+              <span class="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <input id="password" name="password" type="password" autocomplete="current-password"
+                     placeholder="Sua senha" aria-describedby="pwHint">
+              <button type="button" class="togglePw" id="togglePw" aria-label="Mostrar senha" aria-pressed="false">
+                <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg>
+              </button>
+            </div>
+            <p class="caps" id="caps">Caps Lock está ativado.</p>
+            <div class="meter" aria-hidden="true">
+              <div class="bars"><i></i><i></i><i></i><i></i></div><b id="meterLabel">—</b>
+            </div>
+            <p class="hint" id="pwHint" hidden></p>
+          </div>
+
+          <div class="row">
+            <label class="remember"><input type="checkbox" id="remember"> Lembrar de mim</label>
+            <button type="button" class="linkBtn" id="forgot">Esqueci minha senha</button>
+          </div>
+
+          <button type="submit" class="submit" id="submitBtn">
+            <span class="spin" aria-hidden="true"></span><span id="submitLabel">Entrar</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <div class="demo">
+          <h3>Para testar a demonstração</h3>
+          <p>Use qualquer e-mail válido com a senha <code>aurora2026</code> para ver o céu inundar de cor. Qualquer outra senha provoca a tempestade vermelha.</p>
+          <button type="button" id="fillDemo">Preencher dados de demonstração</button>
+        </div>
+
+        <p class="signup">Ainda não tem conta?
+          <button type="button" id="signup">Criar conta grátis</button>
+        </p>
+      </div>
+
+      <div class="successView" id="successView" aria-live="polite">
+        <div class="checkWrap">
+          <svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg>
+        </div>
+        <h2>Login realizado!</h2>
+        <p>A aurora explodiu em cores para receber você.<br>
+           Conectado como <span class="who" id="whoEmail"></span><span id="whoRemember"></span></p>
+        <button type="button" class="submit" id="exploreBtn">Continuar explorando
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="ghost" id="backBtn">Sair e voltar ao login</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 <b>Jonathan Fragoso</b> · Login Aurora Boreal — projeto interativo de demonstração</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
